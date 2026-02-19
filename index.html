@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Love Story | Veneet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* The Glass Card - Now Auto-Height for a compact look */
+        .glass-card {
+            width: 90%;
+            max-width: 400px;
+            height: auto; /* Shrinks to fit content */
+            min-height: 70dvh; /* Keeps it looking like a portrait card */
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Clusters items in the middle */
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .active { display: flex; }
+
+        /* Typography Updates */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            margin: 0 0 25px 0; /* Space below title */
+            line-height: 1.1;
+        }
+
+        .quote-text {
+            color: #fff;
+            font-size: 1.05rem;
+            line-height: 1.5;
+            font-weight: 300;
+            margin: 25px 0; /* Space above and below quotes */
+            font-style: italic;
+        }
+
+        /* Landscape XL - Optimized Size */
+        .landscape-img-xl {
+            width: 100%;
+            height: auto;
+            max-height: 280px; 
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid rgba(255,255,255,0.8);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Portrait for Final Screen */
+        .portrait-img {
+            width: 85%;
+            height: 35vh;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 4px solid rgba(255,255,255,0.6);
+            margin-bottom: 20px;
+        }
+
+        /* The View Message Button */
+        .btn-premium {
+            background: white;
+            color: #e73c7e;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            text-decoration: none;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-premium:active { transform: scale(0.95); }
+
+        .heart {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 5s linear infinite;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong" loop>
+        <source src="audio.mpeg" type="audio/mpeg">
+    </audio>
+
+    <div class="glass-card animate__animated animate__fadeIn">
+        
+        <div id="screen1" class="screen active">
+            <h1>Hi Veneet</h1>
+            <div style="font-size: 5rem; margin: 30px 0; animation: pulse 2s infinite;">💌</div>
+            <p style="color:white; margin-bottom:30px;">I have a special story for you...</p>
+            <button class="btn-premium" onclick="showStory()">Open Story</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h1>It's our Love story</h1>
+            
+            <img src="img2.jpeg" class="landscape-img-xl" alt="Landscape Story">
+            
+            <div class="quote-text">
+                "Every chapter of my life was waiting for you to arrive. You didn't just hold my hand; you gave my story a beautiful new beginning...🫶🏻✨"
+                <br><br>
+                <strong style="font-style: normal; text-transform: uppercase; letter-spacing: 1px;">
+                    And now, I have one most <br>important message for you...
+                </strong>
+            </div>
+
+            <button class="btn-premium" onclick="showProposal()">
+                VIEW MESSAGE 💌
+            </button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <img src="img1.jpeg" class="portrait-img" alt="Portrait Her">
+            <p style="font-size: 0.85rem; text-align: justify; color: white; margin-bottom: 20px;">
+                "My life turned out to be so colourful just because of u. The way u care for me, respect me, drives me to love you crazily. Those 7 months of beautiful travel made me be in the shoes of the receiving side. I wanna spend all of my life with you and wanna give all my love to youuuuu.....✨❤️"
+            </p>
+            <h1 style="font-size: 2.2rem; margin-bottom: 20px;">Will you marry me veneee?</h1>
+            <a href="https://wa.me/917904096049?text=YES!%20💍" class="btn-premium">YES! ❤️</a>
+        </div>
+
+    </div>
+
+    <script>
+        function showStory() {
+            var audio = document.getElementById("mySong");
+            audio.play();
+            document.getElementById('screen1').classList.remove('active');
+            document.getElementById('screen2').classList.add('active');
+            setInterval(createHeart, 300);
+        }
+
+        function showProposal() {
+            document.getElementById('screen2').classList.remove('active');
+            document.getElementById('screen3').classList.add('active');
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
